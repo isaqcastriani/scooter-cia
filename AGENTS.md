@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+ 
+- Keep conversion button destinations centralized in `src/lib/site.ts` so every contact button uses the same configured phone number.

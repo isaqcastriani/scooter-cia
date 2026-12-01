@@ -5,13 +5,13 @@ export const SITE = {
   city: "Hortolândia",
   state: "SP",
   region: "Hortolândia e região",
-  phoneLabel: "(19) 99860-5136",
-  phoneE164: "+5519998605136",
+  phoneLabel: "(19) 99643-6481",
+  phoneE164: "+5519996436481",
   url: "https://lp.scooterecia.com.br/",
 } as const;
 
-/** Âncora do card do formulário (não da seção): no mobile o lead cai direto nas perguntas. */
-export const FORM_HREF = "#formulario";
+/** Destino compartilhado dos botões de contato, com a mensagem da campanha. */
+export const FORM_HREF = `https://wa.me/${SITE.phoneE164.replace(/\D/g, "")}?text=${encodeURIComponent("Olá. Vim do Google e quero falar com um especialista para escolher o veículo elétrico ideal para mim.")}`;
 
 /** Texto padrão de todos os CTAs. */
 export const CTA_LABEL = "Encontrar meu veículo ideal";

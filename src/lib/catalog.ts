@@ -1,4 +1,4 @@
-/** Catálogo da página /veiculos-eletro (preços e fichas migrados do GreatPages). */
+/** Catálogo da página /veiculos-eletro (preços e fichas iguais aos do GreatPages). */
 import x12he6 from "@/assets/produtos/x12-he6.webp";
 import bolinX13 from "@/assets/produtos/bolin-x13.webp";
 import mbe08350 from "@/assets/produtos/mbe08350.webp";
@@ -33,7 +33,7 @@ export type ProductGroup = { id: string; title: string; products: Product[] };
 export const catalog: ProductGroup[] = [
   {
     id: "motos",
-    title: "Motos e Scooters Elétricas",
+    title: "Motos Elétricas",
     products: [
       {
         name: "Scooter Elétrica X12 - HE6",

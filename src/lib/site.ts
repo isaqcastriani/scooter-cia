@@ -35,13 +35,12 @@ export const WA = {
     waLink(
       `Olá. Vim do Google e gostaria de receber mais informações sobre ${nome} da Scooter & Cia.\n\n`,
     ),
-  /** Botões "Agendar Test Ride" do catálogo (/veiculos-eletro). */
-  testRide: (produto: string) =>
-    waLink(
-      `Olá. Vim do youtube e gostaria de receber mais informações sobre os produtos da Scooter & Cia. Tenho interesse no ${produto} e quero agendar um Test Ride.`,
-    ),
-  /** Botão flutuante do catálogo. */
-  catalogo: waLink(
+  /** Botão flutuante e CTAs gerais da página /veiculos-eletricos. */
+  geral: waLink(
+    "Olá. Vim do google e gostaria de receber mais informações sobre os produtos da Scooter & Cia.",
+  ),
+  /** "Agendar Test Ride", botão flutuante e CTAs da página /veiculos-eletro. */
+  youtube: waLink(
     "Olá. Vim do youtube e gostaria de receber mais informações sobre os produtos da Scooter & Cia.",
   ),
 } as const;

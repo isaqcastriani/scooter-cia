@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VeiculosEletricosRouteImport } from './routes/veiculos-eletricos'
+import { Route as VeiculosEletroRouteImport } from './routes/veiculos-eletro'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VeiculosEletricosRoute = VeiculosEletricosRouteImport.update({
+  id: '/veiculos-eletricos',
+  path: '/veiculos-eletricos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeiculosEletroRoute = VeiculosEletroRouteImport.update({
+  id: '/veiculos-eletro',
+  path: '/veiculos-eletro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/veiculos-eletricos': typeof VeiculosEletricosRoute
+  '/veiculos-eletro': typeof VeiculosEletroRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/veiculos-eletricos': typeof VeiculosEletricosRoute
+  '/veiculos-eletro': typeof VeiculosEletroRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/veiculos-eletricos': typeof VeiculosEletricosRoute
+  '/veiculos-eletro': typeof VeiculosEletroRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/veiculos-eletricos' | '/veiculos-eletro'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/veiculos-eletricos' | '/veiculos-eletro'
+  id: '__root__' | '/' | '/veiculos-eletricos' | '/veiculos-eletro'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  VeiculosEletricosRoute: typeof VeiculosEletricosRoute
+  VeiculosEletroRoute: typeof VeiculosEletroRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/veiculos-eletricos': {
+      id: '/veiculos-eletricos'
+      path: '/veiculos-eletricos'
+      fullPath: '/veiculos-eletricos'
+      preLoaderRoute: typeof VeiculosEletricosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veiculos-eletro': {
+      id: '/veiculos-eletro'
+      path: '/veiculos-eletro'
+      fullPath: '/veiculos-eletro'
+      preLoaderRoute: typeof VeiculosEletroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  VeiculosEletricosRoute: VeiculosEletricosRoute,
+  VeiculosEletroRoute: VeiculosEletroRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

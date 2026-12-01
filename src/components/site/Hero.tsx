@@ -1,32 +1,11 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, MapPin, ShieldCheck, Star } from "lucide-react";
 import heroRider from "@/assets/hero-rider.webp";
 import { CTA_LABEL, FORM_HREF } from "@/lib/site";
 
 const tags = ["Scooters elétricas", "Motos elétricas", "Bikes elétricas", "Patinetes elétricos"];
 
-type HeroProps = {
-  title?: ReactNode;
-  subtitle?: ReactNode;
-  offer?: ReactNode;
-  cta?: { label: string; href: string };
-};
-
-export function Hero({
-  title = (
-    <>
-      Veículos elétricos em <span className="text-gradient-lime">Hortolândia</span> e região
-    </>
-  ),
-  subtitle = "Encontre a moto, scooter, bike ou patinete elétrico ideal para você",
-  offer = (
-    <>
-      <span className="font-display font-bold text-lime">Até 21x no cartão ou 5% OFF à vista.</span>{" "}
-      Escolha seu modelo e conte com condições facilitadas para comprar.
-    </>
-  ),
-  cta = { label: CTA_LABEL, href: FORM_HREF },
-}: HeroProps = {}) {
+export function Hero() {
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
@@ -58,25 +37,28 @@ export function Hero({
           </span>
 
           <h1 className="mt-5 text-[clamp(1.9rem,7.5vw,2.5rem)] leading-[1.02] font-bold text-balance text-ink-foreground uppercase sm:mt-6 sm:text-5xl lg:mt-5 lg:text-[clamp(2.55rem,3.6vw,3.5rem)]">
-            {title}
+            Veículos elétricos em <span className="text-gradient-lime">Hortolândia</span> e região
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-foreground/75 sm:text-lg lg:mt-3.5">
-            {subtitle}
+            Encontre a moto, scooter, bike ou patinete elétrico ideal para você
           </p>
 
           <div className="mt-6 max-w-xl rounded-2xl border border-lime/25 bg-lime/8 p-4 backdrop-blur-sm sm:p-5 lg:mt-5 lg:p-5">
             <p className="text-[0.95rem] leading-relaxed text-ink-foreground/90 sm:text-base">
-              {offer}
+              <span className="font-display font-bold text-lime">
+                Até 21x no cartão ou 5% OFF à vista.
+              </span>{" "}
+              Escolha seu modelo e conte com condições facilitadas para comprar.
             </p>
           </div>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 lg:mt-6">
             <a
-              href={cta.href}
+              href={FORM_HREF}
               className="group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-lime px-6 text-[0.8rem] font-bold tracking-[0.08em] text-lime-foreground uppercase transition-all duration-300 hover:brightness-105 hover:shadow-[var(--shadow-lime)] sm:px-7 sm:text-sm sm:tracking-[0.1em]"
             >
-              {cta.label}
+              {CTA_LABEL}
               <ArrowRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
           </div>

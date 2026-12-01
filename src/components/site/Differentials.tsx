@@ -12,7 +12,7 @@ const items = [
   {
     icon: "🛠️",
     title: "Oficina exclusiva para clientes",
-    text: "Oficina só para quem compra aqui: peças garantidas, técnicos especializados e agilidade para você nunca parar de rodar.",
+    text: "Suporte especializado para manter seu veículo sempre em dia.",
   },
   {
     icon: "💳",

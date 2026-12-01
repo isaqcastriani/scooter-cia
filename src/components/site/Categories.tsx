@@ -3,8 +3,7 @@ import catScooter from "@/assets/cat-scooter.jpg";
 import catMoto from "@/assets/cat-moto.jpg";
 import catBike from "@/assets/cat-bike.jpg";
 import catPatinete from "@/assets/cat-patinete.jpg";
-import catTriciclo from "@/assets/eletro/cat-triciclo.webp";
-import { WA } from "@/lib/site";
+import { FORM_HREF } from "@/lib/site";
 
 const items = [
   {
@@ -15,7 +14,6 @@ const items = [
     alt: "Scooter elétrica branca disponível na Scooter & Cia",
     veiculo: "Scooter elétrica",
     cta: "Quero minha scooter",
-    href: WA.categoria("as Scooters Elétricas"),
   },
   {
     icon: "🏍️",
@@ -25,7 +23,6 @@ const items = [
     alt: "Moto elétrica azul disponível na Scooter & Cia",
     veiculo: "Moto elétrica",
     cta: "Quero minha moto",
-    href: WA.categoria("as motos elétricas"),
   },
   {
     icon: "🚲",
@@ -35,7 +32,6 @@ const items = [
     alt: "Bike elétrica fat bike disponível na Scooter & Cia",
     veiculo: "Bicicleta elétrica",
     cta: "Quero minha bike",
-    href: WA.categoria("as bikes elétricas"),
   },
   {
     icon: "🛴",
@@ -45,17 +41,6 @@ const items = [
     alt: "Patinete elétrico disponível na Scooter & Cia",
     veiculo: "Patinete elétrico",
     cta: "Quero meu patinete",
-    href: WA.categoria("os patinetes elétricos"),
-  },
-  {
-    icon: "🛺",
-    title: "Triciclos Elétricos",
-    text: "Máxima estabilidade e conforto para quem não abre mão da segurança na sua locomoção.",
-    image: catTriciclo,
-    alt: "Triciclos elétricos disponíveis na Scooter & Cia",
-    veiculo: "Triciclo elétrico",
-    cta: "Quero meu triciclo",
-    href: WA.categoria("os triciclos elétricos"),
   },
 ];
 
@@ -76,14 +61,12 @@ export function Categories() {
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 md:mt-14 lg:grid-cols-6">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 md:mt-14">
           {items.map((item, i) => (
             <a
               key={item.title}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="reveal group relative flex flex-col overflow-hidden rounded-3xl last:sm:col-span-2 lg:col-span-3 lg:[&:nth-child(n+3)]:col-span-2 lg:last:col-span-2 border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-lime/40 hover:shadow-lift"
+              href={FORM_HREF}
+              className="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-lime/40 hover:shadow-lift"
               style={{ transitionDelay: `${(i % 2) * 70}ms` }}
             >
               <div className="relative aspect-4/3 overflow-hidden bg-ink">

@@ -16,15 +16,6 @@ import c6 from "@/assets/client-6.jpg";
 import c7 from "@/assets/client-7.jpg";
 import c8 from "@/assets/client-8.jpg";
 import c9 from "@/assets/client-9.jpg";
-import e1 from "@/assets/eletro/cliente-extra-1.webp";
-import e2 from "@/assets/eletro/cliente-extra-2.webp";
-import e3 from "@/assets/eletro/cliente-extra-3.webp";
-import e4 from "@/assets/eletro/cliente-extra-4.webp";
-import e5 from "@/assets/eletro/cliente-extra-5.webp";
-import e6 from "@/assets/eletro/cliente-extra-6.webp";
-
-/** Mais clientes na loja (fotos da página /veiculos-eletro antiga). */
-const moreClients = [e1, e2, e3, e4, e5, e6];
 
 /** Clientes reais da Scooter & Cia — fotos e dados dos depoimentos publicados. */
 const clients = [
@@ -157,7 +148,7 @@ export function Testimonials() {
                     <img
                       src={client.image}
                       alt={`${client.name} com o ${client.model} adquirido na Scooter & Cia`}
-                      loading="eager"
+loading="eager"
                       decoding="async"
                       width={760}
                       height={950}
@@ -205,27 +196,6 @@ export function Testimonials() {
               }`}
             />
           ))}
-        </div>
-
-        <div className="reveal mt-10 md:mt-14">
-          <p className="text-center text-[0.68rem] font-semibold tracking-[0.22em] text-muted-foreground uppercase">
-            Mais clientes na nossa loja
-          </p>
-          <ul className="mx-auto mt-5 grid max-w-3xl grid-cols-3 gap-3 sm:grid-cols-6">
-            {moreClients.map((src, i) => (
-              <li key={src} className="overflow-hidden rounded-2xl border border-border bg-muted">
-                <img
-                  src={src}
-                  alt={`Cliente ${i + 1} da Scooter & Cia com o veículo elétrico na loja`}
-                  loading="lazy"
-                  decoding="async"
-                  width={225}
-                  height={300}
-                  className="aspect-3/4 h-full w-full object-cover"
-                />
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="reveal mt-10 flex justify-center md:mt-14">

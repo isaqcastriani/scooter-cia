@@ -29,15 +29,7 @@ export const faqs = [
     a: "Sim. Você pode parcelar em até 21x no cartão, ou optar por 5% OFF à vista.",
   },
   {
-    q: "Posso andar na chuva?",
-    a: "Sim. Nossos veículos são projetados com proteção contra respingos e chuva leve, garantindo o funcionamento seguro em diferentes condições climáticas.",
-  },
-  {
-    q: "Como funciona a garantia e o suporte?",
-    a: "Todos os veículos têm garantia de 1 ano. Por sermos uma empresa local, você conta com suporte direto e especializado pelo WhatsApp e com a nossa oficina exclusiva para clientes.",
-  },
-  {
     q: "Posso testar o veículo antes de comprar?",
-    a: "Sim. Você pode visitar nossa loja em Hortolândia/SP, ver os produtos de perto, fazer o Test Ride e concluir o pagamento com segurança. Também negociamos a entrega para a região. Fale com a gente e agende sua visita.",
+    a: "Sim. Você pode visitar nossa loja física em Hortolândia e conhecer os modelos disponíveis.",
   },
 ];

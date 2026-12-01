@@ -1,6 +1,6 @@
 import { ArrowRight, MapPin } from "lucide-react";
 import logo from "@/assets/logo.svg";
-import { AGENCY_URL, CTA_LABEL, FORM_HREF, PRIVACY_URL, SITE } from "@/lib/site";
+import { CTA_LABEL, FORM_HREF, SITE } from "@/lib/site";
 
 export function FinalCta() {
   return (
@@ -41,32 +41,9 @@ export function FinalCta() {
             loading="lazy"
             className="h-10 w-auto"
           />
-          <div className="flex flex-col items-center gap-2 md:items-end">
-            <p className="text-xs text-ink-foreground/50">
-              Veículos elétricos • Loja física em {SITE.city}/{SITE.state}
-            </p>
-            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-ink-foreground/40">
-              <span>
-                © {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.
-              </span>
-              <a
-                href={PRIVACY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-lime hover:underline"
-              >
-                Política de privacidade
-              </a>
-              <a
-                href={AGENCY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-lime hover:underline"
-              >
-                Desenvolvido por Amaral &amp; Co
-              </a>
-            </p>
-          </div>
+          <p className="text-xs text-ink-foreground/50">
+            Veículos elétricos • Loja física em {SITE.city}/{SITE.state}
+          </p>
         </footer>
       </div>
     </section>

@@ -2,9 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Categories } from "@/components/site/Categories";
-import { TrustBar } from "@/components/site/TrustBar";
-import { Objetivo } from "@/components/site/Objetivo";
-import { Benefits } from "@/components/site/Benefits";
 import { Differentials } from "@/components/site/Differentials";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Faq } from "@/components/site/Faq";
@@ -35,7 +32,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
-    links: [
+links: [
       { rel: "canonical", href: SITE.url },
       { rel: "preload", href: heroRider, as: "image", type: "image/webp" },
     ],
@@ -93,11 +90,8 @@ function Index() {
       />
       <Header />
       <Hero />
-      <TrustBar />
       <Categories />
-      <Objetivo />
       <Differentials />
-      <Benefits />
       <Testimonials />
       <Faq />
       <FinalCta />

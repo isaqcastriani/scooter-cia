@@ -10,43 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as VeiculosEletroRouteImport } from './routes/veiculos-eletro'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VeiculosEletroRoute = VeiculosEletroRouteImport.update({
-  id: '/veiculos-eletro',
-  path: '/veiculos-eletro',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/veiculos-eletro': typeof VeiculosEletroRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/veiculos-eletro': typeof VeiculosEletroRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/veiculos-eletro': typeof VeiculosEletroRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/veiculos-eletro'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/veiculos-eletro'
-  id: '__root__' | '/' | '/veiculos-eletro'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  VeiculosEletroRoute: typeof VeiculosEletroRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/veiculos-eletro': {
-      id: '/veiculos-eletro'
-      path: '/veiculos-eletro'
-      fullPath: '/veiculos-eletro'
-      preLoaderRoute: typeof VeiculosEletroRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  VeiculosEletroRoute: VeiculosEletroRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

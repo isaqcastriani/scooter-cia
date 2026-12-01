@@ -5,9 +5,9 @@ import { CTA_LABEL, FORM_HREF } from "@/lib/site";
 
 const nav = [
   { label: "Veículos", href: "#veiculos" },
-  { label: "Preços", href: "/veiculos-eletro#catalogo" },
   { label: "Por que a Scooter & Cia", href: "#diferenciais" },
   { label: "Clientes", href: "#clientes" },
+  { label: "Orçamento", href: FORM_HREF },
   { label: "Dúvidas", href: "#faq" },
 ];
 

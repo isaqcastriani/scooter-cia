@@ -61,11 +61,11 @@ export function GpCategories() {
           solução elétrica.
         </span>
       </h2>
-      <div className="mx-auto mt-10 flex max-w-[560px] flex-wrap justify-center gap-5 md:max-w-[1000px] md:gap-6">
+      <div className="mx-auto mt-10 grid max-w-[560px] gap-5 sm:max-w-[760px] sm:grid-cols-2 lg:max-w-[1100px] lg:grid-cols-4 lg:gap-5">
         {categories.map((c) => (
           <article
             key={c.title}
-            className="flex w-full flex-col rounded-lg bg-white p-2.5 pb-7 text-center shadow-[0_2px_8px_rgba(0,0,0,0.08)] md:w-[calc((100%-3rem)/3)] md:max-w-[17rem] md:p-3 md:pb-5"
+            className="group flex flex-col rounded-2xl bg-white p-2.5 pb-6 text-center shadow-[0_10px_30px_-14px_rgba(40,60,0,0.45)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-14px_rgba(40,60,0,0.55)] md:p-3 md:pb-5"
           >
             <img
               src={c.image}
@@ -74,17 +74,17 @@ export function GpCategories() {
               decoding="async"
               width={800}
               height={600}
-              className="aspect-[17/10] w-full rounded-lg object-cover md:aspect-[14/10]"
+              className="aspect-[17/10] w-full rounded-xl object-cover transition duration-500 group-hover:brightness-105 md:aspect-[14/10]"
             />
             <h3 className="mt-8 text-[1.4rem] font-bold md:mt-4 md:text-[1.15rem]">{c.title}</h3>
-            <p className="mx-auto mt-2 max-w-[18rem] text-base leading-snug text-[#444] md:text-[0.82rem]">
+            <p className="mx-auto mt-2 mb-1 max-w-[18rem] text-base leading-snug text-[#555] md:mb-5 md:text-[0.82rem]">
               {c.text}
             </p>
             <a
               href={c.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`mx-4 mt-6 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#99cb08] text-base font-semibold text-[#173600] transition hover:brightness-105 md:mx-4 md:mt-auto md:min-h-10 md:text-[0.82rem] ${MONT}`}
+              className={`mx-4 mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#99cb08] text-base font-semibold text-[#173600] transition hover:bg-[#242424] hover:text-[#b5dd3e] md:mx-3 md:mt-auto md:min-h-10 md:text-[0.82rem] ${MONT}`}
             >
               Quero Saber Mais
             </a>
@@ -177,7 +177,7 @@ function DiffCard({
   icon: typeof DollarSign;
 }) {
   return (
-    <article className="relative overflow-hidden rounded-2xl bg-[#b5dd3e] text-left text-[#242424]">
+    <article className="relative overflow-hidden rounded-2xl bg-[#b5dd3e] text-left text-[#242424] transition duration-300 hover:-translate-y-1 hover:bg-[#bfe54a]">
       <img
         src={image}
         alt=""
@@ -382,7 +382,7 @@ export function GpOficina() {
           loading="lazy"
           width={446}
           height={304}
-          className="aspect-[6/5] w-full rounded-2xl object-cover md:aspect-[3/2]"
+          className="aspect-[6/5] w-full rounded-2xl object-cover shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)] md:aspect-[3/2]"
         />
       </div>
     </section>

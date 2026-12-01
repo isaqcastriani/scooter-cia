@@ -94,12 +94,12 @@ function GroupCarousel({ group }: { group: ProductGroup }) {
   return (
     <div id={group.id}>
       <h3
-        className={`bg-[#d9d9d9] px-4 py-2 text-center text-[1.6rem] leading-tight font-bold tracking-[0.18em] text-[#242424] md:py-1.5 md:text-[1.5rem] ${MONT}`}
+        className={`mx-auto w-fit max-w-[calc(100%-2rem)] rounded-full bg-[#242424] px-7 py-2.5 text-center text-[1.15rem] leading-tight font-bold tracking-[0.16em] text-white uppercase shadow-[0_8px_20px_-10px_rgba(0,0,0,0.6)] md:px-9 md:text-[1.05rem] ${MONT}`}
       >
         {group.title}
       </h3>
-      <div className="px-3 py-8 md:py-6">
-        <div className="relative mx-auto max-w-[1100px] rounded-xl bg-white">
+      <div className="px-3 pt-5 pb-10 md:pt-6 md:pb-12">
+        <div className="relative mx-auto max-w-[1100px] rounded-2xl bg-white shadow-[0_18px_40px_-20px_rgba(40,60,0,0.55)]">
           {/* Esmaecido das bordas, só no desktop (como no original) */}
           <div className="pointer-events-none absolute inset-y-0 left-0 z-[5] hidden w-20 rounded-l-xl bg-linear-to-r from-white from-15% to-transparent md:block" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-[5] hidden w-20 rounded-r-xl bg-linear-to-l from-white from-15% to-transparent md:block" />
@@ -174,14 +174,16 @@ export function GpRotina() {
       >
         Sua Nova Rotina Começa Agora
       </h2>
-      <div className="mx-auto mt-8 grid max-w-[560px] gap-5 md:max-w-[1000px] md:grid-cols-3 md:gap-11">
+      <div className="mx-auto mt-8 grid max-w-[560px] gap-5 md:max-w-[1000px] md:grid-cols-3 md:gap-6">
         {rotina.map(({ icon: Icon, title, text }) => (
           <article
             key={title}
-            className="rounded-lg bg-white px-6 py-7 text-center md:px-3.5 md:py-4 md:text-left"
+            className="rounded-2xl bg-white px-6 py-7 text-center transition duration-300 hover:-translate-y-1 md:px-6 md:py-6 md:text-left"
           >
-            <Icon className="mx-auto size-14 stroke-[2.2] text-[#99cb08] md:mx-0 md:size-9" />
-            <h3 className="mt-3 text-xl font-bold text-[#99cb08] md:text-[1.15rem] md:leading-tight">
+            <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-[#99cb08]/15 md:mx-0 md:size-12">
+              <Icon className="size-8 stroke-[2.2] text-[#7fa806] md:size-7" />
+            </span>
+            <h3 className="mt-4 text-xl font-bold text-[#7fa806] md:text-[1.15rem] md:leading-tight">
               {title}
             </h3>
             <p className="mt-3 text-base leading-snug text-[#444] md:text-[0.8rem]">{text}</p>
@@ -214,7 +216,7 @@ export function GpDepoEletro() {
               loading="lazy"
               width={254}
               height={428}
-              className="w-full rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.12)]"
+              className="w-full rounded-2xl shadow-[0_10px_24px_-12px_rgba(0,0,0,0.35)] transition duration-300 hover:-translate-y-1"
             />
           ))}
         </div>

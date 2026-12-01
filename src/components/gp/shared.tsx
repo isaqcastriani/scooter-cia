@@ -3,7 +3,7 @@
  * usadas pelas rotas /veiculos-eletricos e /veiculos-eletro.
  */
 import { useState, type ReactNode } from "react";
-import { CreditCard, DollarSign, Minus, Plus, Truck } from "lucide-react";
+import { ArrowRight, CreditCard, MapPin, Minus, Plus, ShieldCheck, Truck } from "lucide-react";
 import logo from "@/assets/logo.svg";
 import amaral from "@/assets/gp/amaral-co.webp";
 import { AGENCY_URL, PRIVACY_URL } from "@/lib/site";
@@ -47,7 +47,7 @@ export function GpHero({
   cta: { label: string; href: string };
 }) {
   return (
-    <section className="relative overflow-hidden bg-[#f4f4f4]">
+    <section className="relative overflow-hidden bg-linear-to-b from-white to-[#eef5dc]">
       <img
         src={bg}
         alt=""
@@ -55,10 +55,15 @@ export function GpHero({
         width={1920}
         height={1000}
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover opacity-[0.16]"
+        className="absolute inset-0 h-full w-full object-cover opacity-[0.07] grayscale"
       />
-      <div className="relative mx-auto grid max-w-[1100px] items-center gap-6 px-5 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-4 md:px-8 md:pt-12">
-        <div className="text-center md:pb-14 md:text-left">
+      {/* Brilho lime atrás do piloto */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[-10%] bottom-[-20%] size-[28rem] rounded-full bg-[#99cb08]/30 blur-3xl md:right-[2%] md:bottom-[-30%] md:size-[36rem]"
+      />
+      <div className="relative mx-auto grid max-w-[1100px] items-center gap-6 px-5 pt-10 md:grid-cols-[1.1fr_1fr] md:gap-6 md:px-8 md:pt-12">
+        <div className="text-center md:pb-16 md:text-left">
           <img
             src={logo}
             alt="Scooter & Cia"
@@ -66,15 +71,20 @@ export function GpHero({
             height={651}
             className="mx-auto h-14 w-auto md:mx-0 md:h-[3.2rem]"
           />
-          <div className="mt-7 md:mt-8">{children}</div>
+          <span className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-[#99cb08]/50 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#3d5203] shadow-sm md:mt-8">
+            <MapPin className="size-3.5 text-[#7fa806]" />
+            Loja física em Hortolândia/SP
+          </span>
+          <div className="mt-4 md:mt-5">{children}</div>
           <a
             href={cta.href}
             {...(cta.href.startsWith("http")
               ? { target: "_blank", rel: "noopener noreferrer" }
               : {})}
-            className={`mt-7 inline-flex min-h-14 w-full max-w-[22rem] items-center justify-center rounded-lg bg-[#99cb08] px-6 text-center text-base font-semibold text-[#173600] uppercase transition hover:brightness-105 md:mt-8 md:min-h-12 md:w-auto md:text-sm ${MONT}`}
+            className={`group mt-7 inline-flex min-h-14 w-full max-w-[22rem] items-center justify-center gap-2 rounded-xl bg-[#99cb08] px-7 text-center text-base font-bold tracking-wide text-[#173600] uppercase shadow-[0_10px_24px_-8px_rgba(122,168,4,0.7)] transition hover:-translate-y-0.5 hover:brightness-105 md:mt-8 md:min-h-13 md:w-auto md:text-sm ${MONT}`}
           >
             {cta.label}
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
         </div>
         <img
@@ -83,7 +93,7 @@ export function GpHero({
           width={660}
           height={600}
           fetchPriority="high"
-          className="mx-auto -mb-1 w-[88%] max-w-[26rem] self-end md:w-full md:max-w-[30rem]"
+          className="relative mx-auto -mb-1 w-[88%] max-w-[26rem] self-end [filter:drop-shadow(0_24px_30px_rgba(0,0,0,0.25))] md:w-full md:max-w-[30rem]"
         />
       </div>
     </section>
@@ -95,22 +105,26 @@ export function GpHero({
 const trust = [
   { icon: CreditCard, title: "Pague em até 21x no cartão", note: "(Não parcelamos no boleto)" },
   { icon: Truck, title: "Frete Grátis", note: "Em hortolândia e região" },
-  { icon: DollarSign, title: "Garantia de 1 ano", note: "" },
+  { icon: ShieldCheck, title: "Garantia de 1 ano", note: "Suporte local pelo WhatsApp" },
 ];
 
 export function GpTrustBar() {
   return (
     <div className="bg-[#1d1d1d] text-white">
-      <ul className="mx-auto grid max-w-[1100px] gap-7 px-5 py-9 md:grid-cols-3 md:gap-4 md:px-8 md:py-7">
+      <ul className="mx-auto grid max-w-[1100px] gap-7 px-5 py-9 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/10 md:px-8 md:py-6">
         {trust.map(({ icon: Icon, title, note }) => (
           <li
             key={title}
             className="flex flex-col items-center gap-2 text-center md:flex-row md:justify-center md:gap-3 md:text-left"
           >
-            <Icon className="size-9 shrink-0 stroke-[1.4] md:size-7" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#99cb08]/15 text-[#99cb08] md:size-10">
+              <Icon className="size-6 stroke-[1.6] md:size-5" />
+            </span>
             <span>
               <span className="block text-lg font-bold md:text-sm">{title}</span>
-              {note && <span className="block text-sm md:text-[0.68rem]">{note}</span>}
+              {note && (
+                <span className="block text-sm text-white/60 md:text-[0.72rem]">{note}</span>
+              )}
             </span>
           </li>
         ))}
@@ -157,29 +171,29 @@ export function GpFaq() {
       >
         Perguntas que todo mundo faz
       </h2>
-      <div className="mx-auto mt-8 flex max-w-[1100px] flex-col gap-2.5 md:px-3">
+      <div className="mx-auto mt-9 flex max-w-[860px] flex-col gap-3">
         {gpFaqs.map((f, i) => {
           const isOpen = open === i;
           return (
             <div
               key={f.q}
-              className={`rounded-md transition-colors ${isOpen ? "bg-[#a2d50a] text-[#242424]" : "bg-[#343434] text-white"}`}
+              className={`overflow-hidden rounded-xl transition-colors duration-300 ${isOpen ? "bg-[#a2d50a] text-[#242424] shadow-[0_8px_20px_-10px_rgba(122,168,4,0.8)]" : "bg-[#2d2d2d] text-white hover:bg-[#383838]"}`}
             >
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpen(isOpen ? -1 : i)}
-                className="flex w-full items-center gap-3 px-5 py-4 text-left text-base font-bold md:px-4 md:py-3 md:text-[0.95rem]"
+                className="flex w-full items-center gap-3 px-5 py-4 text-left text-base font-bold md:px-6 md:py-4 md:text-[0.98rem]"
               >
-                {isOpen ? (
-                  <Minus className="size-4 shrink-0" />
-                ) : (
-                  <Plus className="size-4 shrink-0" />
-                )}
+                <span
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full ${isOpen ? "bg-[#242424] text-[#a2d50a]" : "bg-white/10"}`}
+                >
+                  {isOpen ? <Minus className="size-3.5" /> : <Plus className="size-3.5" />}
+                </span>
                 {f.q}
               </button>
               {isOpen && (
-                <p className="px-5 pb-5 text-sm leading-relaxed md:px-4 md:pb-4 md:text-[0.85rem]">
+                <p className="px-5 pb-5 pl-14 text-sm leading-relaxed md:px-6 md:pb-5 md:pl-15 md:text-[0.9rem]">
                   {f.a}
                 </p>
               )}
@@ -195,13 +209,17 @@ export function GpFaq() {
 
 export function GpFinalCta({ href }: { href: string }) {
   return (
-    <section className="bg-[#99cb08] px-6 py-14 text-center md:py-12">
+    <section className="relative overflow-hidden bg-[#99cb08] px-6 py-16 text-center md:py-16">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-white/25 blur-3xl"
+      />
       <h2
-        className={`mx-auto max-w-[17rem] text-[1.9rem] leading-tight font-bold text-[#242424] sm:max-w-none md:text-[2.4rem] ${MONT}`}
+        className={`relative mx-auto max-w-[17rem] text-[1.9rem] leading-tight font-bold text-[#242424] sm:max-w-none md:text-[2.4rem] ${MONT}`}
       >
         Pronto para transformar sua rotina?
       </h2>
-      <p className="mx-auto mt-5 max-w-[34rem] text-base text-[#333] md:mt-3 md:text-lg">
+      <p className="relative mx-auto mt-5 max-w-[34rem] text-base text-[#2b3a05] md:mt-3 md:text-lg">
         O caminho para uma vida com mais liberdade, economia e tempo para o que importa começa com
         uma simples conversa. Fale com nossos especialistas.
       </p>
@@ -209,9 +227,10 @@ export function GpFinalCta({ href }: { href: string }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`mt-8 inline-flex min-h-14 w-full max-w-[21rem] items-center justify-center rounded-lg bg-[#242424] px-8 text-lg font-semibold text-[#99cb08] transition hover:bg-black md:mt-6 md:min-h-12 md:w-auto md:text-base ${MONT}`}
+        className={`group relative mt-8 inline-flex min-h-14 w-full max-w-[21rem] items-center justify-center gap-2 rounded-xl bg-[#242424] px-8 text-lg font-semibold text-[#b5dd3e] shadow-[0_12px_24px_-10px_rgba(0,0,0,0.6)] transition hover:-translate-y-0.5 hover:bg-black md:mt-7 md:min-h-13 md:w-auto md:text-base ${MONT}`}
       >
         Descubra Sua Solução Ideal
+        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
       </a>
     </section>
   );

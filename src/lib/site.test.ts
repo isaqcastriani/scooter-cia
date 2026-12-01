@@ -9,4 +9,8 @@ describe("Contato pelo WhatsApp", () => {
     assert.equal(destination.origin, "https://wa.me");
     assert.equal(destination.pathname, "/5519996436481");
   });
+  test("o contato direto mantém a mensagem da campanha do Google", () => {
+    const destination = new URL(FORM_HREF);
+    assert.equal(destination.searchParams.get("text"), "Olá. Vim do Google e quero falar com um especialista para escolher o veículo elétrico ideal para mim.");
+  });
 });

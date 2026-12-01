@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
  
 - Keep conversion button destinations centralized in `src/lib/site.ts` so every contact button uses the same configured phone number.
+- Mount the floating WhatsApp contact on the landing route using the shared conversion URL so it stays consistent with the other contact buttons.
+- Keep the optional per-page Clarity ID in `src/lib/site-config.ts` and load its script only when configured so no invented tracking ID is sent.

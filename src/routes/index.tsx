@@ -5,7 +5,7 @@ import { Categories } from "@/components/site/Categories";
 import { Differentials } from "@/components/site/Differentials";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Faq } from "@/components/site/Faq";
-import { LeadForm } from "@/components/site/LeadForm";
+import { WhatsappFab } from "@/components/site/WhatsappFab";
 import { FinalCta } from "@/components/site/FinalCta";
 import { useReveal } from "@/hooks/use-reveal";
 import { SITE } from "@/lib/site";
@@ -27,12 +27,10 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
       { property: "og:url", content: SITE.url },
-      { property: "og:image", content: ogImage },
       { property: "og:site_name", content: SITE.name },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: ogImage },
     ],
 links: [
       { rel: "canonical", href: SITE.url },
@@ -92,12 +90,12 @@ function Index() {
       />
       <Header />
       <Hero />
-      <LeadForm />
       <Categories />
       <Differentials />
       <Testimonials />
       <Faq />
       <FinalCta />
+      <WhatsappFab />
     </main>
   );
 }

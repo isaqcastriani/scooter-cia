@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteConfig } from "@/lib/site-config";
 
 function NotFoundComponent() {
   return (
@@ -126,6 +127,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
         <HeadContent />
+        {/* Microsoft Clarity — ativado somente com o ID exclusivo desta LP. */}
+        {siteConfig.clarityProjectId && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(siteConfig.clarityProjectId)});`,
+            }}
+          />
+        )}
       </head>
       <body>
         {/* Google Tag Manager (noscript) */}

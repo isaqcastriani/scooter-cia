@@ -3,7 +3,7 @@ import catScooter from "@/assets/cat-scooter.jpg";
 import catMoto from "@/assets/cat-moto.jpg";
 import catBike from "@/assets/cat-bike.jpg";
 import catPatinete from "@/assets/cat-patinete.jpg";
-import { FORM_HREF, PICK_VEHICLE_EVENT } from "@/lib/site";
+import { FORM_HREF } from "@/lib/site";
 
 const items = [
   {
@@ -66,9 +66,6 @@ export function Categories() {
             <a
               key={item.title}
               href={FORM_HREF}
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent(PICK_VEHICLE_EVENT, { detail: item.veiculo }))
-              }
               className="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-lime/40 hover:shadow-lift"
               style={{ transitionDelay: `${(i % 2) * 70}ms` }}
             >
